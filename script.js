@@ -125,40 +125,6 @@ function loadPhotoTextures() {
     });
 }
 
-function setupPhotoUpload() {
-    const photoInput = document.getElementById('photoInput');
-    const btnUpload = document.getElementById('btnUploadPhotos');
-    if (!photoInput) return;
-
-    photoInput.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files || [])
-            .filter(file => file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name))
-            .slice(0, photoFiles.length);
-
-        if (files.length === 0) return;
-
-        let loadedCount = 0;
-        files.forEach((file, i) => {
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                applyDataUrlPhoto(i, ev.target.result, () => {
-                    loadedCount++;
-                    if (btnUpload) {
-                        btnUpload.innerText = `📷 Đã chọn ${loadedCount}/${files.length} ảnh`;
-                    }
-                    if (loadedCount === files.length) {
-                        setStatus(`📷 Đã tải ${files.length} ảnh`, '#FFD700');
-                    }
-                });
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // Cho phép chọn lại cùng bộ ảnh nếu muốn
-        e.target.value = '';
-    });
-}
-
 // --- Tạo Texture hạt ánh sáng & hộp quà ---
 function createCustomTexture(type) {
     const size = IS_MOBILE ? 64 : 128;
@@ -753,5 +719,4 @@ function logError(e) {
 }
 
 // Khởi tạo ngay cây thông 3D khi mở trang
-setupPhotoUpload();
 init3D();
