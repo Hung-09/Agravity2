@@ -1,0 +1,227 @@
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+    background-color: #050a18;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+    background: transparent;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overscroll-behavior: none;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url('./Background.png');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    pointer-events: none;
+}
+
+#canvas-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+#canvas-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+#ui-layer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 12px calc(22px + env(safe-area-inset-bottom));
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 100;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.72);
+    border: 2px solid #FFD700;
+    color: #FFD700;
+    padding: 9px 22px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+    text-shadow: 0 0 10px #FFD700;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    max-width: 92vw;
+}
+
+.guide {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 auto 16px;
+    max-width: 94vw;
+    text-shadow: 0 2px 4px black;
+}
+
+button {
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+    background: linear-gradient(to bottom, #D32F2F, #8B0000);
+    color: #FFF;
+    border: 2px solid #FFD700;
+    padding: 14px 46px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 0 24px rgba(255, 0, 0, 0.55);
+    animation: pulse 1.6s infinite;
+    transition: transform 0.15s ease;
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #E53935, #B71C1C);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#btnUploadPhotos {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top));
+    left: calc(12px + env(safe-area-inset-left));
+    z-index: 102;
+    background: rgba(0, 0, 0, 0.65);
+    color: #FFD700;
+    border: 1.5px solid rgba(255, 215, 0, 0.75);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    animation: none;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+#btnUploadPhotos:hover {
+    background: rgba(40, 30, 0, 0.8);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+#camera-preview {
+    display: none;
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top));
+    right: calc(12px + env(safe-area-inset-right));
+    width: 140px;
+    height: 105px;
+    z-index: 101;
+    border: 2px solid rgba(255, 215, 0, 0.65);
+    transform: scaleX(-1);
+    opacity: 0.8;
+    border-radius: 10px;
+    box-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+    object-fit: cover;
+}
+
+#error-log {
+    display: none;
+    position: fixed;
+    top: calc(52px + env(safe-area-inset-top));
+    left: calc(12px + env(safe-area-inset-left));
+    max-width: 72vw;
+    color: #FF5252;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 999;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-family: monospace;
+    border-radius: 8px;
+    word-break: break-word;
+}
+
+/* Tối ưu giao diện cho điện thoại */
+@media (max-width: 768px) {
+    #ui-layer {
+        bottom: 20px;
+        padding: 0 12px env(safe-area-inset-bottom);
+        box-sizing: border-box;
+    }
+
+    .badge {
+        font-size: 14px;
+        padding: 8px 18px;
+        letter-spacing: 0.4px;
+        margin-bottom: 8px;
+    }
+
+    .guide {
+        font-size: 11px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    button {
+        padding: 12px 36px;
+        font-size: 15px;
+    }
+
+    #btnUploadPhotos {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    #camera-preview {
+        width: 96px;
+        height: 72px;
+        top: calc(12px + env(safe-area-inset-top));
+        right: calc(12px + env(safe-area-inset-right));
+        border-width: 1.5px;
+        border-radius: 8px;
+    }
+}

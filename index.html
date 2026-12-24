@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#050a18">
+    <title>Christmas Gifts & I Love You</title>
+
+    <!-- Three.js & MediaPipe Hands -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- File CSS riêng -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="error-log"></div>
+
+    <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+    <button id="btnUploadPhotos" type="button" onclick="document.getElementById('photoInput').click()">📷 Chọn ảnh (5
+        ảnh)</button>
+
+    <div id="ui-layer">
+        <div id="status" class="badge">🎄 Giáng Sinh An Lành 🎄</div>
+        <div class="guide">
+            🖐 <b>Xòe:</b> Bung Quà & Ảnh &nbsp;|&nbsp;
+            👌 <b>Pinch:</b> Xem ảnh &nbsp;|&nbsp;
+            ✊ <b>Nắm:</b> Thu cây &nbsp;|&nbsp;
+            🫶 <b>2 Tay Tim:</b> I LOVE YOU
+        </div>
+        <button id="btnStart" type="button" onclick="startSystem()">BẮT ĐẦU</button>
+    </div>
+
+    <div id="canvas-container"></div>
+    <video class="input_video" playsinline autoplay muted style="display:none"></video>
+    <canvas id="camera-preview"></canvas>
+
+    <!-- File JS riêng -->
+    <script src="script.js"></script>
+</body>
+
+</html>
